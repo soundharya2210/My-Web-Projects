@@ -1,15 +1,34 @@
-document.addEventListener("DOMContentLoaded", function() {
+let display = document.getElementById("display");
 
-    const form = document.getElementById("contactForm");
+function append(value) {
+    display.value += value;
+}
 
-    form.addEventListener("submit", function(event) {
+function clearDisplay() {
+    display.value = "";
+}
 
-        event.preventDefault();
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
 
-        alert("Thank you for contacting me!");
+function calculate() {
+    try {
+        let expression = display.value;
 
-        form.reset();
+        if (!/^[0-9+\-*/().\sA-Za-z]*$/.test(expression) ||
+            !/^(?:(?:Math\.(?:sin|cos|tan|sqrt|log10|log|PI))|[0-9+\-*/().\s])*$/.test(expression)) {
+            throw new Error("Invalid");
+        }
 
-    });
+        let result = Function('"use strict"; return (' + expression + ')')();
 
-});
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid");
+        }
+
+        display.value = Number(result.toFixed(8));
+    } catch {
+        display.value = "Error";
+    }
+}

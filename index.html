@@ -1,242 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soundharya | Portfolio</title>
+    <title>Scientific Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <a href="#home" class="logo">Soundharya<span>.</span></a>
+<div class="calculator">
+    <h2>Scientific Calculator</h2>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+    <input type="text" id="display" readonly>
 
-<!-- HOME SECTION -->
+    <div class="buttons">
+        <button onclick="clearDisplay()" class="clear">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
 
-<section class="home" id="home">
+        <button onclick="append('Math.sin(')">sin</button>
+        <button onclick="append('Math.cos(')">cos</button>
+        <button onclick="append('Math.tan(')">tan</button>
+        <button onclick="append('/')">÷</button>
 
-    <div class="home-content">
-        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+        <button onclick="append('Math.sqrt(')">√</button>
+        <button onclick="append('Math.log10(')">log</button>
+        <button onclick="append('Math.log(')">ln</button>
+        <button onclick="append('*')">×</button>
 
-        <h1>Hello, I'm <span>Soundharya</span></h1>
+        <button onclick="append('**2')">x²</button>
+        <button onclick="append('**')">xʸ</button>
+        <button onclick="append('Math.PI')">π</button>
+        <button onclick="append('-')">−</button>
 
-        <h2>Computer Science Engineering Student</h2>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('+')">+</button>
 
-        <p>
-            I am passionate about technology,
-            web development and programming.
-            I love creating creative and useful
-            digital applications.
-        </p>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('.')">.</button>
 
-        <div class="buttons">
-            <a href="#projects" class="btn">View Projects</a>
-            <a href="#contact" class="btn outline">Contact Me</a>
-        </div>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="calculate()" class="equal">=</button>
+
+        <button onclick="append('0')" class="zero">0</button>
     </div>
-
-    <div class="hero-card">
-        <div class="code-icon">&lt;/&gt;</div>
-        <h2>Creative Developer</h2>
-        <p>Learn • Create • Innovate</p>
-        <div class="hero-line"></div>
-        <p>Future Software Engineer</p>
-    </div>
-
-</section>
-
-<!-- ABOUT SECTION -->
-
-<section id="about">
-
-    <div class="section-title">
-        <p>GET TO KNOW ME</p>
-        <h1>About <span>Me</span></h1>
-    </div>
-
-    <div class="about-box">
-        <h2>Who Am I?</h2>
-
-        <p>
-            I am a Computer Science Engineering student
-            interested in software development and
-            modern web technologies.
-        </p>
-
-        <p>
-            I enjoy learning new programming concepts
-            and building real-world projects.
-            My ambition is to become a Software Engineer.
-        </p>
-    </div>
-
-</section>
-
-<!-- SKILLS SECTION -->
-
-<section id="skills">
-
-    <div class="section-title">
-        <p>WHAT I KNOW</p>
-        <h1>My <span>Skills</span></h1>
-    </div>
-
-    <div class="skill-container">
-
-        <div class="skill">
-            <h2>HTML</h2>
-            <p>Web Structure</p>
-        </div>
-
-        <div class="skill">
-            <h2>CSS</h2>
-            <p>Web Design</p>
-        </div>
-
-        <div class="skill">
-            <h2>JavaScript</h2>
-            <p>Programming</p>
-        </div>
-
-        <div class="skill">
-            <h2>Python</h2>
-            <p>Programming</p>
-        </div>
-
-        <div class="skill">
-            <h2>C Programming</h2>
-            <p>Basic Programming</p>
-        </div>
-
-        <div class="skill">
-            <h2>VS Code</h2>
-            <p>Development Tool</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PROJECTS SECTION -->
-
-<section id="projects">
-
-    <div class="section-title">
-        <p>MY RECENT WORK</p>
-        <h1>My <span>Projects</span></h1>
-    </div>
-
-    <div class="project-container">
-
-        <div class="project-card">
-            <div class="project-icon">✓</div>
-            <h2>To-Do List</h2>
-            <p>
-                A task management application
-                to add, complete and manage daily tasks.
-            </p>
-            <span>HTML | CSS | JavaScript</span>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">▦</div>
-            <h2>Scientific Calculator</h2>
-            <p>
-                A calculator application for
-                performing mathematical operations.
-            </p>
-            <span>HTML | CSS | JavaScript</span>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">▤</div>
-            <h2>Registration Form</h2>
-            <p>
-                A student registration form
-                with multiple input fields.
-            </p>
-            <span>HTML | CSS</span>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">☁</div>
-            <h2>Weather Application</h2>
-            <p>
-                A weather application that displays
-                weather information using an API.
-            </p>
-            <span>HTML | CSS | JavaScript | API</span>
-        </div>
-
-        <div class="project-card">
-            <div class="project-icon">▣</div>
-            <h2>Student Portfolio</h2>
-            <p>
-                A personal website to showcase
-                skills, education and projects.
-            </p>
-            <span>HTML | CSS | JavaScript</span>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- EDUCATION SECTION -->
-
-<section id="education">
-
-    <div class="section-title">
-        <p>MY LEARNING JOURNEY</p>
-        <h1>My <span>Education</span></h1>
-    </div>
-
-    <div class="education-box">
-        <h2>B.E Computer Science and Engineering</h2>
-        <p>Arunai Engineering College</p>
-        <p>2025 - 2029</p>
-        <span>Currently Pursuing</span>
-    </div>
-
-</section>
-
-<!--Contact sECTION-->
-
-<section id="contact" class="Contact">
-        <p class="section-number">04 / CONTACT</p>
-        <h1>Let's connect <span>!</span></h1>
-
-        <div class="contact-box">
-
-            <p>Location: Tiruvannamalai, Tamil Nadu</p>
-            <p>Email: soundharyav42@gmail.com</p>
-            <p>9361613303</p>
-        </div>
-
-</section>
-
-
-<footer>
-
-    <h2>Soundharya<span>.</span></h2>
-
-    <p>Designed & Developed by Soundharya</p>
-
-    <p>© 2026 All Rights Reserved</p>
-
-</footer>
+    <p>Designed by Soundharya</p>
+</div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
